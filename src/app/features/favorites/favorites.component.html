@@ -1,0 +1,28 @@
+<div class="rounded-xl flex bg-main text-white p-4 justify-center items-center mb-4">  
+  <h2 class="font-bold text-5xl">{{ 'NAV.FAVORITES' | translate }}</h2>
+</div>
+
+
+@defer (on timer(1000)){
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mt-5">
+  @for (product of products; track $index) {
+    <app-product-card
+      [product]="product"
+      [isLoved]="wishlistProductIds.has(product._id)" 
+      (addToCart)="addToCart($event)"
+      (addToWishList)="toggleWishlist($event)">
+    </app-product-card>
+  }
+</div>
+
+}@placeholder {
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+  @for (item of [0,0,0,0,0,0,0,0,0,0,0,0]; track $index) {
+    <div class="animate-pulse flex flex-col space-y-2">
+      <div class="bg-gray-300 dark:bg-gray-700 h-48 w-full rounded-md"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-1/2"></div>
+    </div>
+  }
+</div>
+}

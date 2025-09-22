@@ -1,0 +1,77 @@
+
+
+<nav class="bg-gray-200 border-gray-200">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4 gap-2">
+    <a routerLink="" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <img src="./images/freshcart-logo.svg" class="h-8" alt="Flowbite Logo" />
+    </a>
+    <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg lg:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600" aria-controls="navbar-default" aria-expanded="false">
+        <span class="sr-only">{{ 'NAV.OPEN_MENU' | translate }}</span>
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+        </svg>
+    </button>
+    <div class="hidden w-full lg:flex justify-between lg:w-auto grow" id="navbar-default">
+      @if (isLoggedIn) {
+      <ul class="font-medium flex flex-col p-4 lg:p-0 mt-4 lg:flex-row rtl:space-x-reverse lg:mt-0 ">
+          @for (item of Pages; track $index) {
+          <li>
+            <a routerLinkActive="text-main" [routerLink]="item.link" href="#" class="block py-2 px-3 text-black/50 transition-colors duration-150 hover:text-mainHv" aria-current="page">{{ item.name | translate }}</a>
+          </li>
+        }
+      </ul>
+      }
+        <ul [class.ml-auto]="!isLoggedIn" class="font-medium flex flex-col p-4 lg:p-0 mt-4 lg:flex-row rtl:space-x-reverse lg:mt-0 justify-center items-center ">
+        <li class="flex  gap-3 text-xl">
+        <a href="https://www.instagram.com/"><i class="fa-brands fa-instagram cursor-pointer transition-colors duration-150 hover:text-mainHv"></i></a>
+        <a href="https://www.facebook.com/"><i class="fa-brands fa-facebook cursor-pointer transition-colors duration-150 hover:text-mainHv"></i></a>
+        <a href="https://www.tiktok.com/"><i class="fa-brands fa-tiktok cursor-pointer transition-colors duration-150 hover:text-mainHv "></i></a>
+        <a href="https://www.twitter.com/"><i class="fa-brands fa-twitter cursor-pointer transition-colors duration-150 hover:text-mainHv"></i></a>
+        <a href="https://www.linkedin.com/"><i class="fa-brands fa-linkedin cursor-pointer transition-colors duration-150 hover:text-mainHv"></i></a>
+        <a href="https://www.youtube.com/"><i class="fa-brands fa-youtube cursor-pointer transition-colors duration-150 hover:text-mainHv"></i></a>
+      </li>
+      <li>
+        <div class="flex justify-between items-center mx-auto gap-3 px-2">
+          <button class="text-main cursor-pointer" (click)="this.LanguageService.changeLang('en')">En</button>
+          <button class="text-main cursor-pointer" (click)="this.LanguageService.changeLang('ar')">Ar</button>
+        </div>
+      </li>
+      @if(isLoggedIn) {
+        <li>
+        <button id="dropdownDefaultButton" data-dropdown-toggle="dropdown" class="active:scale-[98%]">
+          <i class="fa-solid fa-user text-2xl text-main ms-3 mt-3 hover:text-black duration-200 transition-all"></i>
+          </button>
+          
+          <div id="dropdown" class="z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44">
+              <ul class="py-2 text-sm text-gray-700 " aria-labelledby="dropdownDefaultButton">
+                <li>
+                  <a routerLink="/allorders" routerLinkActive="text-main" class="text-center block px-4 py-2 hover:bg-gray-100">{{ 'NAV.ORDERS' | translate }}</a>
+                </li>
+                <li>
+                  <a routerLink="/favorites" routerLinkActive="text-main" class="text-center block px-4 py-2 hover:bg-gray-100">{{ 'NAV.FAVORITES' | translate }}</a>
+                </li>
+                <li>
+                  <div class="flex justify-between items-center w-1/2 mx-auto">
+                    <button class="text-main cursor-pointer" (click)="this.LanguageService.changeLang('en')">En</button>
+                    <button class="text-main cursor-pointer" (click)="this.LanguageService.changeLang('ar')">Ar</button>
+                  </div>
+                </li>
+              </ul>
+          </div>
+        </li>
+        <li><a (click)="logout()" routerLink="/login" class="block py-2 px-3 text-black/50 transition-colors duration-150 hover:text-mainHv" aria-current="page">{{ 'NAV.SIGN_OUT' | translate }}</a></li>
+      }@else {
+                @for (item of AuthPages; track $index) {
+        <li>
+          <a [routerLink]="item.link" href="#"  class="block py-2 px-3 text-black/50 transition-colors duration-150 hover:text-mainHv" aria-current="page">{{ item.name | translate }}</a>
+        </li>
+      }
+      }
+    </ul>
+    </div>
+  </div>
+</nav>
+
+
+
+  

@@ -1,0 +1,137 @@
+{
+  "NAV": {
+    "HOME": "الرئيسية",
+    "CART": "السلة",
+    "PRODUCTS": "المنتجات",
+    "CATEGORIES": "التصنيفات",
+    "BRANDS": "العلامات التجارية",
+    "LOGIN": "تسجيل الدخول",
+    "REGISTER": "إنشاء حساب",
+    "ORDERS": "الطلبات",
+    "FAVORITES": "المفضلة",
+    "SIGN_OUT": "تسجيل الخروج",
+    "OPEN_MENU": "فتح القائمة الرئيسية"
+  },
+  "FOOTER": {
+    "GET_APP": "حمّل تطبيق فريش كارت",
+    "GET_APP_DESC": "احصل على تطبيق فريش كارت على هاتفك المحمول",
+    "EMAIL_PLACEHOLDER": "أدخل بريدك الإلكتروني",
+    "SHARE_LINK": "مشاركة رابط التطبيق",
+    "PAYMENT_PARTNERS": "شركاء الدفع",
+    "DELIVERY_TEXT": "احصل على التوصيل مع فريشكارت",
+    "AVAILABLE_ON": "متوفر على",
+    "APP_STORE": "آب ستور",
+    "GOOGLE_PLAY": "جوجل بلاي"
+  },
+  "COMMON": {
+    "SEARCH_PLACEHOLDER": "ابحث عن المنتجات حسب السعر...",
+    "ADD_TO_CART": "أضف إلى السلة",
+    "LOADING": "جاري التحميل",
+    "SUBMIT": "إرسال",
+    "FORGOT_PASSWORD": "نسيت كلمة المرور",
+    "ADDED_TO_CART": "تمت إضافة المنتج إلى السلة بنجاح",
+    "REMOVED_FROM_FAVORITES": "تمت الإزالة من المفضلة",
+    "ADDED_TO_FAVORITES": "تمت الإضافة إلى المفضلة",
+    "QUANTITY_MIN": "لا يمكن أن تكون الكمية أقل من 1",
+    "CART_CLEARED": "تم تفريغ السلة بنجاح",
+    "PRODUCT_REMOVED": "تمت إزالة المنتج من السلة بنجاح",
+    "ORDERED_SUCCESS": "تم الطلب بنجاح",
+    "PAID_SUCCESS": "تم الدفع بنجاح",
+    "FILL_FIELDS": "يرجى تعبئة جميع الحقول",
+    "NO_ITEMS": "لا توجد عناصر للعرض"
+  },
+  "LOGIN": {
+    "TITLE": "تسجيل الدخول",
+    "EMAIL": "البريد الإلكتروني",
+    "PASSWORD": "كلمة المرور",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+      "EMAIL_INVALID": "البريد الإلكتروني غير صالح",
+      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+      "PASSWORD_PATTERN": "يجب أن تبدأ بكلمة كبيرة وتتكون من 6 أحرف على الأقل"
+    }
+  },
+  "REGISTER": {
+    "TITLE": "إنشاء حساب",
+    "EMAIL": "البريد الإلكتروني",
+    "NAME": "الاسم",
+    "PASSWORD": "كلمة المرور",
+    "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+    "PHONE": "رقم الهاتف",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+      "EMAIL_INVALID": "البريد الإلكتروني غير صالح",
+      "NAME_REQUIRED": "الاسم مطلوب",
+      "NAME_INVALID": "الاسم غير صالح",
+      "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+      "PASSWORD_PATTERN": "يجب أن تبدأ بكلمة كبيرة وتتكون من 6 أحرف على الأقل",
+      "CONFIRM_REQUIRED": "تأكيد كلمة المرور مطلوب",
+      "CONFIRM_MISMATCH": "كلمتا المرور غير متطابقتين",
+      "PHONE_REQUIRED": "رقم الهاتف مطلوب",
+      "PHONE_INVALID": "رقم الهاتف غير صالح"
+    }
+  },
+  "RESET": {
+    "TITLE": "إعادة تعيين كلمة المرور",
+    "EMAIL": "البريد الإلكتروني",
+    "EMAIL_REQUIRED": "البريد الإلكتروني مطلوب",
+    "EMAIL_INVALID": "البريد الإلكتروني غير صالح",
+    "CODE": "رمز التحقق",
+    "CODE_REQUIRED": "رمز إعادة التعيين مطلوب",
+    "CODE_INVALID": "رمز إعادة التعيين غير صالح",
+    "NEW_PASSWORD": "كلمة المرور الجديدة",
+    "CONFIRM_PASSWORD": "تأكيد كلمة المرور",
+    "CONFIRM_REQUIRED": "تأكيد كلمة المرور مطلوب",
+    "PASSWORD_REQUIRED": "كلمة المرور مطلوبة",
+    "PASSWORD_PATTERN": "يجب أن تبدأ بكلمة كبيرة وتتكون من 6 أحرف على الأقل",
+    "PASSWORDS_MISMATCH": "كلمتا المرور غير متطابقتين",
+    "CODE_SENT": "تم إرسال رمز التحقق إلى بريدك الإلكتروني",
+    "CODE_VERIFIED": "تم التحقق من الرمز بنجاح",
+    "PASSWORD_CHANGED": "تم تغيير كلمة المرور بنجاح"
+  },
+  "PRODUCT": {
+    "SEARCH_PLACEHOLDER": "ابحث عن المنتجات حسب السعر..."
+  },
+  "CATEGORIES": {
+    "SEARCH_PLACEHOLDER": "ابحث عن التصنيفات بالاسم..."
+  },
+  "PRODUCT_DETAILS": {
+    "PRICE_CURRENCY": "ج.م",
+    "RATING": "تقييم",
+    "ADD_TO_CART": "أضف إلى السلة"
+  },
+  "NOT_FOUND": {
+    "ALT": "غير موجود"
+  },
+  "CART": {
+    "TITLE": "سلة التسوق",
+    "TOTAL_PRICE": "إجمالي سعر السلة:",
+    "PRICE": "السعر:",
+    "REMOVE": "إزالة",
+    "EMPTY": "سلة التسوق فارغة",
+    "CLEAR": "تفريغ السلة!",
+    "CHECKOUT": "إتمام الشراء!",
+    "ADDRESS_TITLE": "أدخل عنوانك",
+    "CLOSE": "إغلاق النافذة",
+    "ONLINE": "دفع إلكتروني",
+    "CASH": "الدفع عند الاستلام",
+    "DETAILS": "التفاصيل",
+    "CITY": "المدينة",
+    "ERRORS": {
+      "DETAILS_REQUIRED": "التفاصيل مطلوبة",
+      "DETAILS_INVALID": "التفاصيل غير صالحة",
+      "CITY_REQUIRED": "المدينة مطلوبة",
+      "CITY_INVALID": "المدينة غير صالحة"
+    }
+  },
+  "ORDERS": {
+    "ID": "رقم الطلب",
+    "PAID": "مدفوع",
+    "METHOD": "طريقة الدفع",
+    "PRICE": "السعر"
+  },
+  "BRANDS": {
+    "SEARCH": "ابحث عن الماركات..."
+  }
+}
+

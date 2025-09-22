@@ -1,0 +1,45 @@
+@defer(on timer(500)){
+  <div class="my-16 flex flex-wrap items-center">
+    <div class="w-full lg:w-1/4">
+   <owl-carousel-o [options]="customOptions">
+
+    @for (slide of product?.images; track slide) {
+      <ng-template carouselSlide [id]="slide">
+        <img [src]="slide" alt="Product-Image" class="mx-auto lg:w-full w-1/2 object-contain">
+      </ng-template>
+    }
+
+  </owl-carousel-o>    </div>
+    <div class="w-full lg:w-3/4">
+    <h2 class="text-lg font-light mb-2" [title]="product?.title">{{product?.title}}</h2>
+        <p class="text-gray-500 mb-10">{{product?.description}}</p>
+
+    <span class="text-main">{{product?.category?.name}}</span>
+    <div class="flex items-center justify-between">
+        <span>{{product?.price}} {{ 'PRODUCT_DETAILS.PRICE_CURRENCY' | translate }}</span>
+        <span><i class="fa fa-star text-amber-300"></i><span>{{product?.ratingsAverage}}</span></span>
+    </div>
+    <button class="text-white bg-main w-full text-[10px] rounded py-1.5 active:scale-[98%] transition-all duration-150 hover:bg-mainHv"><i class="fa fa-plus"></i>{{ 'PRODUCT_DETAILS.ADD_TO_CART' | translate }}</button>
+    </div>
+</div>
+}@placeholder {
+  <div>
+  <div class="my-16 flex flex-wrap items-center">
+    <div class="w-full lg:w-1/4">
+      <div class="bg-gray-300 dark:bg-gray-700 h-64 w-full rounded-md mb-5"></div>
+    </div>
+    <div class="w-full lg:w-3/4 space-y-5 px-5">
+      <div class="h-6 bg-gray-300 dark:bg-gray-700 rounded w-3/4"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+      <div class="h-4 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+      <div class="h-6 bg-gray-300 dark:bg-gray-700 rounded w-1/4"></div>
+      <div class="h-10 bg-gray-300 dark:bg-gray-700 rounded w-full"></div>
+    </div>
+  </div>
+  </div>
+}
+
+

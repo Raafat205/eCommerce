@@ -1,0 +1,25 @@
+<div class="w-full bg-main cursor-pointer group shadow rounded active:scale-[98%] hover:shadow-lg transition-all duration-150 overflow-hidden relative">
+    <!-- زرار الحب في الـ top right -->
+ 
+        <i class="fa-solid fa-heart absolute top-2 right-2 z-10  p-2 transition-all duration-300"  (click)="onAddToWishList()"
+        [class.!text-main]="isLoved"></i>
+
+
+    <div [routerLink]="['/product-details',product._id,product.slug]" >
+        <img [src]="product.imageCover" alt="Product-Image" class="w-full object-contain mb-3">
+        <div class="px-4">
+            <span class="text-xl font-semibold tracking-tight text-white">{{product.category.name}}</span>
+            <h2 class="text-lg capitalize mb-2 truncate" [title]="product.title">{{product.title}}</h2>
+            <div class="flex items-center justify-between">
+                <span class="text-white font-bold"><span class="text-xl e">{{product.price}}</span>EGP</span>
+                <div class="flex items-center">
+                    <div class="flex items-center space-x-0.5 rtl:space-x-reverse">
+                        <i class="w-4 h-4 text-yellow-300 fa-star fa-solid"></i>
+                    </div>
+                    <span class="bg-gray-100 text-main text-xs font-semibold px-2.5 py-0.5 rounded-sm ms-1">{{product.ratingsAverage}}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <button (click)="onAddToCart()" class="z-100 w-full bg-white hover:bg-gray-100 py-1.5 rounded cursor-pointer text-main opacity-0 active:scale-[95%] group-hover:opacity-100 transition-all duration-200 translate-y-2 group-hover:translate-y-0">Add To Cart</button>
+</div>

@@ -1,0 +1,137 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "CART": "Cart",
+    "PRODUCTS": "Products",
+    "CATEGORIES": "Categories",
+    "BRANDS": "Brands",
+    "LOGIN": "Login",
+    "REGISTER": "Register",
+    "ORDERS": "Orders",
+    "FAVORITES": "Favorites",
+    "SIGN_OUT": "Sign Out",
+    "OPEN_MENU": "Open main menu"
+  },
+  "FOOTER": {
+    "GET_APP": "Get The FreshCart App",
+    "GET_APP_DESC": "Get the FreshCart app to your mobile phone",
+    "EMAIL_PLACEHOLDER": "Enter your email",
+    "SHARE_LINK": "Share App Link",
+    "PAYMENT_PARTNERS": "Payment Partners",
+    "DELIVERY_TEXT": "Get Deliveries with freshcart",
+    "AVAILABLE_ON": "Available on",
+    "APP_STORE": "App Store",
+    "GOOGLE_PLAY": "Google Play"
+  },
+  "COMMON": {
+    "SEARCH_PLACEHOLDER": "Search products by Price...",
+    "ADD_TO_CART": "Add To Cart",
+    "LOADING": "Loading",
+    "SUBMIT": "Submit",
+    "FORGOT_PASSWORD": "Forgot Password",
+    "ADDED_TO_CART": "Product added to cart successfully",
+    "REMOVED_FROM_FAVORITES": "Removed from favorites",
+    "ADDED_TO_FAVORITES": "Added to favorites",
+    "QUANTITY_MIN": "Quantity cannot be less than 1",
+    "CART_CLEARED": "Cart cleared successfully",
+    "PRODUCT_REMOVED": "Product removed from cart successfully",
+    "ORDERED_SUCCESS": "Ordered successfully",
+    "PAID_SUCCESS": "Paid successfully",
+    "FILL_FIELDS": "Please fill all the fields",
+    "NO_ITEMS": "No items to Display"
+  },
+  "LOGIN": {
+    "TITLE": "Login Form",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "Email is required",
+      "EMAIL_INVALID": "Email is not valid",
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_PATTERN": "Password must start with a capital letter and be at least 6 characters"
+    }
+  },
+  "REGISTER": {
+    "TITLE": "Register Form",
+    "EMAIL": "Email",
+    "NAME": "Name",
+    "PASSWORD": "Password",
+    "CONFIRM_PASSWORD": "Confirm Password",
+    "PHONE": "Phone",
+    "ERRORS": {
+      "EMAIL_REQUIRED": "Email is required",
+      "EMAIL_INVALID": "Email is not valid",
+      "NAME_REQUIRED": "Name is required",
+      "NAME_INVALID": "Name is not valid",
+      "PASSWORD_REQUIRED": "Password is required",
+      "PASSWORD_PATTERN": "Password must start with a capital letter and be at least 6 characters",
+      "CONFIRM_REQUIRED": "Confirm Password is required",
+      "CONFIRM_MISMATCH": "Passwords do not match",
+      "PHONE_REQUIRED": "Phone is required",
+      "PHONE_INVALID": "Phone is not valid"
+    }
+  },
+  "RESET": {
+    "TITLE": "Reset Password",
+    "EMAIL": "Email",
+    "EMAIL_REQUIRED": "Email is required",
+    "EMAIL_INVALID": "Email is not valid",
+    "CODE": "Verification Code",
+    "CODE_REQUIRED": "Reset code is required",
+    "CODE_INVALID": "Reset code is not valid",
+    "NEW_PASSWORD": "New Password",
+    "CONFIRM_PASSWORD": "Confirm Password",
+    "CONFIRM_REQUIRED": "Confirm Password is required",
+    "PASSWORD_REQUIRED": "Password is required",
+    "PASSWORD_PATTERN": "Password must start with a capital letter and be at least 6 characters",
+    "PASSWORDS_MISMATCH": "Passwords do not match",
+    "CODE_SENT": "Verification Code Sent to your Email",
+    "CODE_VERIFIED": "Code Verified Successfully",
+    "PASSWORD_CHANGED": "Password Changed Successfully"
+  },
+  "PRODUCT": {
+    "SEARCH_PLACEHOLDER": "Search products by Price..."
+  },
+  "CATEGORIES": {
+    "SEARCH_PLACEHOLDER": "Search Categories by Name..."
+  },
+  "PRODUCT_DETAILS": {
+    "PRICE_CURRENCY": "EGP",
+    "RATING": "Rating",
+    "ADD_TO_CART": "Add To Cart"
+  },
+  "NOT_FOUND": {
+    "ALT": "Not Found"
+  },
+  "CART": {
+    "TITLE": "Shopping Cart",
+    "TOTAL_PRICE": "Total Cart Price:",
+    "PRICE": "Price:",
+    "REMOVE": "Remove",
+    "EMPTY": "Your Cart is Empty",
+    "CLEAR": "Clear Cart!",
+    "CHECKOUT": "Check Out!",
+    "ADDRESS_TITLE": "Enter your address",
+    "CLOSE": "Close modal",
+    "ONLINE": "Online Payment",
+    "CASH": "Cash On Delivery",
+    "DETAILS": "Details",
+    "CITY": "City",
+    "ERRORS": {
+      "DETAILS_REQUIRED": "Details is required",
+      "DETAILS_INVALID": "Details is not valid",
+      "CITY_REQUIRED": "City is required",
+      "CITY_INVALID": "City is not valid"
+    }
+  },
+  "ORDERS": {
+    "ID": "Order Id",
+    "PAID": "Paid",
+    "METHOD": "Payment Method",
+    "PRICE": "Price"
+  },
+  "BRANDS": {
+    "SEARCH": "Search brands..."
+  }
+}
+

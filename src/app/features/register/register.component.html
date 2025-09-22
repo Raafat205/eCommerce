@@ -1,0 +1,85 @@
+<h1 class="font-bold text-4xl text-main mb-4">{{ 'REGISTER.TITLE' | translate }}</h1>
+
+<form (ngSubmit)="handleSubmit()" [formGroup]="registerForm">
+    <div class="relative z-0 w-full mb-5 group ">
+        <input formControlName="email" type="email" name="floating_email" id="floating_email" [class.!border-b-red-500]="email?.errors && email?.touched" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+        <label for="floating_email" [class.!text-red-500]="email?.errors && email?.touched" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'REGISTER.EMAIL' | translate }}</label>
+    </div>
+    @if(email?.errors && email?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" #InvalidInput role="alert">
+            @if(email?.getError('required')){
+                <p>{{ 'REGISTER.ERRORS.EMAIL_REQUIRED' | translate }}</p>
+            }
+            @if(email?.getError('email')){
+                <p>{{ 'REGISTER.ERRORS.EMAIL_INVALID' | translate }}</p>
+            }
+        </div>
+    }
+    <div class="relative z-0 w-full mb-5 group">
+        <input formControlName="name" type="text" name="floating_name" id="floating_name" [class.!border-b-red-500]="name?.errors && name?.touched" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+        <label for="floating_name" [class.!text-red-500]="name?.errors && name?.touched" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'REGISTER.NAME' | translate }}</label>
+    </div>
+      @if(name?.errors && name?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" #InvalidInput role="alert">
+            @if(name?.getError('required')){
+                <p>{{ 'REGISTER.ERRORS.NAME_REQUIRED' | translate }}</p>
+            }
+            @if(name?.getError('minlength') || name?.getError('maxlength')){
+                <p>{{ 'REGISTER.ERRORS.NAME_INVALID' | translate }}</p>
+            }
+        </div>
+    }
+    
+
+    <div class="relative z-0 w-full mb-5 group">
+        <input formControlName="password" type="password" name="floating_password" id="floating_password" [class.!border-b-red-500]="password?.errors && password?.touched" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+        <label for="floating_password" [class.!text-red-500]="password?.errors && password?.touched" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'REGISTER.PASSWORD' | translate }}</label>
+    </div>
+    @if(password?.errors && password?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" #InvalidInput role="alert">
+            @if(password?.getError('required')){
+                <p>{{ 'REGISTER.ERRORS.PASSWORD_REQUIRED' | translate }}</p>
+            }
+            @if(password?.getError('pattern')){
+                <p>{{ 'REGISTER.ERRORS.PASSWORD_PATTERN' | translate }}</p>
+            }
+        </div>
+    }
+
+    <div class="relative z-0 w-full mb-5 group">
+        <input formControlName="rePassword" type="password" name="floating_rePassword" id="floating_rePassword" [class.!border-b-red-500]="rePassword?.errors && rePassword?.touched" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+        <label for="floating_rePassword" [class.!text-red-500]="rePassword?.errors && rePassword?.touched" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'REGISTER.CONFIRM_PASSWORD' | translate }}</label>
+    </div>
+    @if(rePassword?.errors && rePassword?.touched || registerForm.getError('notMatching')){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" #InvalidInput role="alert">
+            @if(rePassword?.getError('required')){
+                <p>{{ 'REGISTER.ERRORS.CONFIRM_REQUIRED' | translate }}</p>
+            }
+            @if(registerForm.getError('notMatching')&& rePassword?.touched){
+                <p>{{ 'REGISTER.ERRORS.CONFIRM_MISMATCH' | translate }}</p>
+            }
+        </div>
+    }
+
+    <div class="relative z-0 w-full mb-5 group">
+        <input formControlName="phone" type="tel" name="floating_phone" id="floating_phone" [class.!border-b-red-500]="phone?.errors && phone?.touched" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+        <label for="floating_phone" [class.!text-red-500]="phone?.errors && phone?.touched" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'REGISTER.PHONE' | translate }}</label>
+    </div>
+    @if(phone?.errors && phone?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" #InvalidInput role="alert">
+            @if(phone?.getError('required')){
+                <p>{{ 'REGISTER.ERRORS.PHONE_REQUIRED' | translate }}</p>
+            }
+            @if(phone?.getError('pattern')){
+                <p>{{ 'REGISTER.ERRORS.PHONE_INVALID' | translate }}</p>
+            }
+        </div>
+    }   
+    <button [disabled]="registerForm.invalid" [disabled]="loading" type="submit" class="text-white disabled:bg-gray-500 disabled:scale-100 bg-main hover:bg-mainHv focus:ring-4 focus:outline-none active:scale-[90%] transition-all duration-150 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center">
+        @if(loading){
+            {{ 'COMMON.LOADING' | translate }} <i class="fa fa-spinner fa-spin"></i>
+        }@else{
+            {{ 'COMMON.SUBMIT' | translate }}
+        }
+    </button>
+</form>

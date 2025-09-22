@@ -1,1 +1,15 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+@import "flowbite/src/themes/default";
+@plugin "flowbite/plugin";
+@source "../node_modules/flowbite";
+@import 'ngx-toastr/toastr';
+
+@theme{
+    --color-main:#39bb39;
+    --color-mainHv:#2fa32f;
+}
+:root{
+    --text-mainHv:#39bb39;
+    --bg-mainHv:#2fa32f;
+    --bg-main:#39bb39;
+}

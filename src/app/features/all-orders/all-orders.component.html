@@ -1,0 +1,45 @@
+<div class="rounded-xl flex bg-main text-white p-4 justify-center items-center mb-4">  
+    <h2 class="font-bold text-5xl">{{ 'NAV.ORDERS' | translate }}</h2>
+  </div>
+  
+
+<div class="relative overflow-x-auto">
+    <table class="w-full text-sm text-left rtl:text-right text-main rounded-lg overflow-hidden">
+        <thead class="text-xs text-gray-700 uppercase bg-gray-50 ">
+            <tr>
+                <th scope="col" class="px-6 py-3">
+                    {{ 'ORDERS.ID' | translate }}
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    {{ 'ORDERS.PAID' | translate }}
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    {{ 'ORDERS.METHOD' | translate }}
+                </th>
+                <th scope="col" class="px-6 py-3">
+                    {{ 'ORDERS.PRICE' | translate }}
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+@for(order of orders;track $index){
+            <tr class="bg-gray-500 border-b  border-gray-200 font-bold capitalize">
+                <th scope="row" class="px-6 py-4 font-medium whitespace-nowrap text-white">
+                    {{order.id}}
+                </th>
+                <td class="px-6 py-4">
+                    {{order.isPaid}}
+                </td>
+                <td class="px-6 py-4">
+                    {{order.paymentMethodType}}
+                </td>
+                <td class="px-6 py-4">
+                    {{order.totalOrderPrice}} {{ 'PRODUCT_DETAILS.PRICE_CURRENCY' | translate }}
+                </td>
+            </tr>
+}
+        </tbody>
+    </table>
+</div>
+
+  

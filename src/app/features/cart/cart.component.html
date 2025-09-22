@@ -1,0 +1,147 @@
+<div class="my-5">
+        <div class="bg-gray-50 p-4 rounded text-center md:text-start">
+            <h1 class="font-semibold text-4xl mb-3">{{ 'CART.TITLE' | translate }}</h1>
+            <p class="text-main text-2xl mb-4">{{ 'CART.TOTAL_PRICE' | translate }} 
+                @if(cartData?.data?.products){
+                    {{cartData?.data?.totalCartPrice}}
+                }@else{
+                    0
+                }
+                 {{ 'PRODUCT_DETAILS.PRICE_CURRENCY' | translate }}</p>
+            @for (product of cartData?.data?.products; track $index) {
+            <div class="flex flex-col md:flex-row items-center gap-4 mb-4 p-4 bg-white rounded shadow">
+                <div class="p-1 md:w-1/12">
+                    <img [src]="product?.product?.imageCover" alt="Product Image" class="w-20 h-20 object-cover"/>
+                </div>
+                <div class="flex justify-between items-center md:w-11/12">
+                    <div>
+                        <h2 class="text-xl font-semibold">{{product?.product?.title}}</h2>
+                        <p>
+                            {{ 'CART.PRICE' | translate }} <span class="text-main">{{product?.price}} {{ 'PRODUCT_DETAILS.PRICE_CURRENCY' | translate }}</span>
+                        </p>
+                        <button (click)="removeItem(product.product.id)"
+                         class="flex items-center gap-2 text-red-500 hover:text-red-700 border border-red-500 hover:border-red-700 px-3 py-1 rounded mt-2 transition-all duration-150 active:scale-[98%]">
+                            <i class="fa fa-trash"></i>
+                            <span>{{ 'CART.REMOVE' | translate }}</span>
+                        </button>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <button (click)="updateQuantity(product.product.id,product.count -1)" class="flex items-center justify-center w-6 h-6 border active:scale-[98%] border-main rounded hover:bg-mainHv transition-all duration-150">
+                            <i class="fa-solid fa-minus text-[10px]"></i>
+                        </button>
+                        <span>{{product.count}}</span>
+                        <button (click)="updateQuantity(product.product.id,product.count +1)" class="flex items-center justify-center w-6 h-6 border active:scale-[98%] border-main rounded hover:bg-mainHv transition-all duration-150">
+                            <i class="fa-solid fa-plus text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        }@empty {
+            <div class="text-center py-4">
+                <h2 class="text-gray-500">{{ 'CART.EMPTY' | translate }}</h2>
+            </div>
+        }
+        @if(cartData?.data?.totalCartPrice){
+                    <div class="flex gap-2 items-center mt-6">
+                <button (click)="clearCart()"
+                         class="flex items-center gap-2 text-red-500 border border-red-500 hover:text-white hover:bg-red-700 px-3 py-1 rounded mt-2 transition-all duration-150 active:scale-[98%]">{{ 'CART.CLEAR' | translate }}</button>
+                <button (click)="showModal()"
+                         class="flex items-center gap-2 text-white bg-main hover:bg-mainHv px-3 py-1 rounded mt-2 transition-all duration-150 active:scale-[98%]"                
+                >{{ 'CART.CHECKOUT' | translate }}</button>
+            </div>
+        }
+        </div>
+</div>
+
+<div [class.hidden]="modalHide" tabindex="-1" aria-hidden="true" 
+     class="overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 flex justify-center items-center bg-black/50 w-full md:inset-0 h-full">
+    <div class="relative p-4 w-full max-w-md max-h-full">
+        <div class="relative bg-white rounded-lg shadow-sm ">
+            <div class="flex items-center justify-between p-4 md:p-5 border-b rounded-t border-gray-200">
+                <h3 class="text-xl font-semibold text-gray-900">
+                    {{ 'CART.ADDRESS_TITLE' | translate }}
+                </h3>
+                <button (click)="showModal()"
+                 type="button" class="end-2.5 text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 ms-auto inline-flex justify-center items-center dark:hover:bg-gray-600 dark:hover:text-white" data-modal-hide="authentication-modal">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+                    </svg>
+                    <span class="sr-only">{{ 'CART.CLOSE' | translate }}</span>
+                </button>
+            </div>
+            <div class="p-4 md:p-5">
+                <form (ngSubmit)="handleSubmit()" [formGroup]="addressForm">
+                    
+
+<div class="inline-flex rounded-md shadow-xs mb-5" role="group">
+  <button type="button"
+  (click)="cash=false" 
+  [class.bg-main]="!cash"
+  [class.text-white]="!cash"
+   class="px-4 py-2 text-sm font-medium border border-main rounded-s-lg hover:bg-mainHv hover:text-white focus:z-10  transition-all duration-200">
+    {{ 'CART.ONLINE' | translate }}
+  </button>
+  <button type="button" 
+  (click)="cash=true"
+  [class.bg-main]="cash"
+  [class.text-white]="cash"
+   class="px-4 py-2 text-sm font-medium border border-main rounded-e-lg hover:bg-mainHv hover:text-white focus:z-10  transition-all duration-200">
+    {{ 'CART.CASH' | translate }}
+  </button>
+
+</div>
+
+                    <div class="relative z-0 w-full mb-5 group ">
+                        <input formControlName="details" type="text" name="floating_details" id="floating_details" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+                        <label for="floating_details" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'CART.DETAILS' | translate }}</label>
+                    </div>
+                     @if(details?.errors && details?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50"  role="alert">
+            @if(details?.getError('required')){
+                <p>{{ 'CART.ERRORS.DETAILS_REQUIRED' | translate }}</p>
+            }
+            @if(details?.errors?.['minlength']){
+                <p>{{ 'CART.ERRORS.DETAILS_INVALID' | translate }}</p>
+            }
+        </div>
+    }
+                    <div class="relative z-0 w-full mb-5 group ">
+                        <input formControlName="phone" type="tel" name="floating_phone" id="floating_phone" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+                        <label for="floating_phone" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'REGISTER.PHONE' | translate }}</label>
+                    </div>
+                        @if(phone?.errors && phone?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" role="alert">
+            @if(phone?.getError('required')){
+                <p>{{ 'REGISTER.ERRORS.PHONE_REQUIRED' | translate }}</p>
+            }
+            @if(phone?.getError('pattern')){
+                <p>{{ 'REGISTER.ERRORS.PHONE_INVALID' | translate }}</p>
+            }
+        </div>
+    }
+                    <div class="relative z-0 w-full mb-5 group ">
+                        <input formControlName="city" type="text" name="floating_city" id="floating_city" class="block py-2.5 px-0 w-full text-sm text-gray-900 bg-transparent border-0 border-b-2 border-gray-300 appearance-none focus:outline-none focus:ring-0 focus:border-mainHv peer" placeholder=" "/>
+                        <label for="floating_city" class="peer-focus:font-medium absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:start-0 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto peer-focus:text-main peer-focus:dark:text-main peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">{{ 'CART.CITY' | translate }}</label>
+                    </div>
+                        @if(city?.errors && city?.touched){
+<div class="flex items-center p-4 mb-4 text-sm text-red-800 border border-red-300 rounded-lg bg-red-50" role="alert">
+            @if(city?.getError('required')){
+                <p>{{ 'CART.ERRORS.CITY_REQUIRED' | translate }}</p>
+            }
+            @if(city?.errors?.['minlength']){
+                <p>{{ 'CART.ERRORS.CITY_INVALID' | translate }}</p>
+            }
+        </div>
+    }
+    <button [disabled]="btnLoading ||addressForm.invalid" type="submit" class="text-white disabled:bg-gray-500 disabled:scale-100 bg-main hover:bg-mainHv focus:ring-4 focus:outline-none active:scale-[90%] transition-all duration-150 font-medium rounded-lg text-sm w-full sm:w-auto px-5 py-2.5 text-center" type="submit">
+        @if(btnLoading){
+            {{ 'COMMON.LOADING' | translate }} <i class="fa fa-spinner fa-spin"></i>
+        }@else{
+            {{ 'COMMON.SUBMIT' | translate }}
+        }
+    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div> 
